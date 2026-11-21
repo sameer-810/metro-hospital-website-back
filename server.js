@@ -15,6 +15,13 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 app.disable('x-powered-by');
 
+// Hosts such as Render put a proxy in front of the app. Setting TRUST_PROXY=1
+// makes req.ip the visitor's address (needed for per-visitor rate limiting).
+// Leave it unset when the server is reached directly.
+if (process.env.TRUST_PROXY) {
+  app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
+}
+
 // --- CORS -------------------------------------------------------------------
 // With CORS_ORIGIN set, only those origins may call the API from a browser.
 // With it empty, any origin is allowed in development and none in production

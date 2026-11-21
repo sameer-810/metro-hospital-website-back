@@ -82,6 +82,7 @@ Errors have the shape `{ "success": false, "message": "...", "errors": { "field"
 | `NODE_ENV` | `development` or `production` |
 | `CORS_ORIGIN` | Comma-separated website origins allowed to call the API. Empty allows any origin in development and none in production, so **set this to the frontend's address when deploying** |
 | `ADMIN_API_KEY` | Key required in the `x-api-key` header for `GET /api/appointments`. Optional in development; in production the endpoint is disabled until it is set |
+| `TRUST_PROXY` | Set to `1` when hosted behind a proxy (Render, Nginx, ...) so the booking rate limit applies per visitor |
 | `DATA_FILE` | Optional custom path for the JSON store |
 
 ## Serving the frontend from this server (optional)
@@ -95,5 +96,5 @@ All storage goes through `src/models/appointmentStore.js`, which exports `create
 ## Before going live
 
 - Use HTTPS and set `NODE_ENV=production`, `CORS_ORIGIN` and `ADMIN_API_KEY`.
-- Behind a reverse proxy, add `app.set('trust proxy', 1)` in `server.js` so rate limiting sees real visitor IPs.
+- Behind a reverse proxy (including Render), set `TRUST_PROXY=1` so rate limiting sees real visitor IPs.
 - The JSON file store suits a single server with modest traffic; many hosting platforms wipe local files on restart, so move to a database before relying on it.
