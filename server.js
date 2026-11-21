@@ -1,0 +1,82 @@
+'use strict';
+
+require('dotenv').config();
+
+const path = require('path');
+const express = require('express');
+const cors = require('cors');
+
+const appointmentRoutes = require('./src/routes/appointmentRoutes');
+const { notFound, errorHandler } = require('./src/middleware/errorHandler');
+
+const app = express();
+const PORT = Number(process.env.PORT) || 5000;
+const isProduction = process.env.NODE_ENV === 'production';
+
+app.disable('x-powered-by');
+
+// --- CORS -------------------------------------------------------------------
+// With CORS_ORIGIN set, only those origins may call the API from a browser.
+// With it empty, any origin is allowed in development and none in production
+// (same-origin requests, e.g. the frontend served by this server, always work).
+const allowedOrigins = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin) return callback(null, true);
+      const allowed = allowedOrigins.length
+        ? allowedOrigins.includes(origin)
+        : !isProduction;
+      return callback(null, allowed);
+    },
+    methods: ['GET', 'POST'],
+    allowedHeaders: ['Content-Type', 'x-api-key'],
+  })
+);
+
+// --- Basic hardening and body parsing ---------------------------------------
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+app.use(express.json({ limit: '10kb' }));
+
+// --- API routes -------------------------------------------------------------
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'metro-hospital-api',
+    environment: process.env.NODE_ENV || 'development',
+    uptimeSeconds: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.use('/api/appointments', appointmentRoutes);
+
+// --- Frontend (static) ------------------------------------------------------
+// Serving the site from the same origin keeps deployment to a single process.
+// The frontend can also be hosted separately (see README).
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
+
+// --- 404 + centralized error handling ---------------------------------------
+app.use(notFound);
+app.use(errorHandler);
+
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Metro Hospital server running at http://localhost:${PORT}`);
+    if (isProduction && !process.env.ADMIN_API_KEY) {
+      console.warn(
+        'ADMIN_API_KEY is not set: GET /api/appointments is disabled in production.'
+      );
+    }
+  });
+}
+
+module.exports = app;
