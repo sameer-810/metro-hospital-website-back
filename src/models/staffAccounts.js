@@ -10,6 +10,23 @@ const validName = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 function normalize(username) {
   return typeof username === 'string' ? username.trim().toLowerCase() : '';
 }
+
+// Optional admin login from ADMIN_USERNAME / ADMIN_PASSWORD. Environment
+// variables survive restarts on hosts whose disk is wiped (e.g. Render free tier).
+const envAdmin = (() => {
+  const username = normalize(process.env.ADMIN_USERNAME);
+  const password = process.env.ADMIN_PASSWORD || '';
+  if (!username && !password) return null;
+  if (!validName.test(username) || password.length < 12) {
+    console.warn('[staff] ADMIN_USERNAME/ADMIN_PASSWORD ignored: use a valid username and a password of at least 12 characters.');
+    return null;
+  }
+  return { username, digest: createHash('sha256').update(password).digest() };
+})();
+function matchesEnvAdmin(username, password) {
+  if (!envAdmin || username !== envAdmin.username) return false;
+  return timingSafeEqual(createHash('sha256').update(password).digest(), envAdmin.digest);
+}
 function filename(username) {
   return path.join(folder, createHash('sha256').update(username).digest('hex') + '.json');
 }
@@ -24,6 +41,7 @@ async function createAccount(name, password) {
 async function authenticate(name, password) {
   const username = normalize(name);
   if (!validName.test(username) || typeof password !== 'string' || !password || password.length > 512) return null;
+  if (matchesEnvAdmin(username, password)) return username;
   let account;
   try {
     account = JSON.parse(await fs.readFile(filename(username), 'utf8'));
