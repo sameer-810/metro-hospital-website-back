@@ -4,6 +4,7 @@ const express = require('express');
 const {
   createAppointment,
   listAppointments,
+  updateAppointment,
 } = require('../controllers/appointmentController');
 const { rateLimit, requireAdminKey } = require('../middleware/security');
 
@@ -14,5 +15,7 @@ router.post('/', rateLimit({ windowMs: 15 * 60 * 1000, max: 10 }), createAppoint
 
 // Front desk: review submitted requests.
 router.get('/', requireAdminKey, listAppointments);
+
+router.patch('/:id', requireAdminKey, updateAppointment);
 
 module.exports = router;

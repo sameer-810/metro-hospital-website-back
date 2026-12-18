@@ -39,30 +39,29 @@ function rateLimit({ windowMs, max }) {
   };
 }
 
-/**
- * Protects front-desk endpoints that expose patient details.
- * - ADMIN_API_KEY set: the request must send it in the "x-api-key" header.
- * - Not set in development: open, for easy local testing.
- * - Not set in production: the endpoint is disabled.
- */
-function requireAdminKey(req, res, next) {
-  const expected = process.env.ADMIN_API_KEY;
+const sessions = require('../models/staffSessions');
 
-  if (!expected) {
-    if (process.env.NODE_ENV === 'production') {
-      const error = new Error('This endpoint is disabled until ADMIN_API_KEY is configured.');
-      error.status = 503;
-      return next(error);
-    }
-    return next();
+function requireStaffOrigin(req, res, next) {
+  const origin = req.get('origin');
+  const allowed = (process.env.CORS_ORIGIN || '').split(',').map(value => value.trim());
+  const sameOrigin = origin === req.protocol + '://' + req.get('host');
+  if (req.get('x-staff-request') !== '1' || (origin && !sameOrigin && !allowed.includes(origin))) {
+    return res.status(403).json({ message: 'Use the configured staff portal to access this resource.' });
   }
+  next();
+}
 
-  if (req.get('x-api-key') !== expected) {
-    const error = new Error('A valid x-api-key header is required.');
+/** Protects front-desk access in every environment. */
+function requireAdminKey(req, res, next) {
+  res.set('Cache-Control', 'no-store');
+  if (sessions.current(req)) return requireStaffOrigin(req, res, next);
+  const expected = process.env.ADMIN_API_KEY;
+  if (!expected || req.get('x-api-key') !== expected) {
+    const error = new Error('Sign in to the staff portal.');
     error.status = 401;
     return next(error);
   }
   return next();
 }
 
-module.exports = { rateLimit, requireAdminKey };
+module.exports = { rateLimit, requireAdminKey, requireStaffOrigin };

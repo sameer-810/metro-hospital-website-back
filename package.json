@@ -5,6 +5,8 @@
   "main": "server.js",
   "private": true,
   "scripts": {
+    "staff:create": "node create-staff.js",
+    "demo": "node demo.js",
     "start": "node server.js",
     "dev": "node --watch server.js"
   },

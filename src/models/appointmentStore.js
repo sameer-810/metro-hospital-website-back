@@ -1,18 +1,5 @@
 'use strict';
 
-/**
- * Appointment storage — local JSON file implementation.
- *
- * The controller only uses the three async functions exported below:
- *   create(appointment)        -> saved appointment
- *   findAll({ date, department }) -> array, newest first
- *   referenceExists(referenceId)  -> boolean
- *
- * To move to MongoDB later, re-implement those three functions with a
- * Mongoose model (e.g. Appointment.create / Appointment.find / Appointment.exists)
- * and keep the same signatures. Nothing else in the app needs to change.
- */
-
 const fs = require('fs/promises');
 const path = require('path');
 
@@ -42,16 +29,35 @@ async function writeAll(appointments) {
   await fs.rename(tempFile, DATA_FILE);
 }
 
-function create(appointment) {
+function queueWrite(change) {
   const task = writeQueue.then(async () => {
     const appointments = await readAll();
-    appointments.push(appointment);
+    const result = change(appointments);
     await writeAll(appointments);
-    return appointment;
+    return result;
   });
   // Keep the queue alive even if this write fails.
   writeQueue = task.catch(() => {});
   return task;
+}
+
+function create(appointment) {
+  return queueWrite((appointments) => {
+    appointments.push(appointment);
+    return appointment;
+  });
+}
+
+function updateStatus(id, status, previousStatus) {
+  return queueWrite((appointments) => {
+    const item = appointments.find((appointment) => appointment.id === id);
+    if (!item) throw Object.assign(new Error('Appointment not found.'), { status: 404 });
+    if ((item.status || 'pending') !== previousStatus && item.status !== status) {
+      throw Object.assign(new Error('Another staff member changed this request. Refresh the list before editing.'), { status: 409 });
+    }
+    item.status = status;
+    return item;
+  });
 }
 
 async function findAll({ date, department } = {}) {
@@ -69,4 +75,4 @@ async function referenceExists(referenceId) {
   return appointments.some((item) => item.referenceId === referenceId);
 }
 
-module.exports = { create, findAll, referenceExists };
+module.exports = { create, findAll, referenceExists, updateStatus };

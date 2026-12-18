@@ -40,8 +40,9 @@ app.use(
         : !isProduction;
       return callback(null, allowed);
     },
-    methods: ['GET', 'POST'],
-    allowedHeaders: ['Content-Type', 'x-api-key'],
+    methods: ['GET', 'POST', 'PATCH'],
+    credentials: true,
+    allowedHeaders: ['Content-Type', 'x-api-key', 'x-staff-request'],
   })
 );
 
@@ -64,7 +65,9 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+app.use('/api/staff', require('./src/routes/staffRoutes'));
 app.use('/api/appointments', appointmentRoutes);
+app.use('/api/content', require('./src/routes/contentRoutes'));
 
 // --- Frontend (static) ------------------------------------------------------
 // Serving the site from the same origin keeps deployment to a single process.
@@ -78,11 +81,6 @@ app.use(errorHandler);
 if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`Metro Hospital server running at http://localhost:${PORT}`);
-    if (isProduction && !process.env.ADMIN_API_KEY) {
-      console.warn(
-        'ADMIN_API_KEY is not set: GET /api/appointments is disabled in production.'
-      );
-    }
   });
 }
 

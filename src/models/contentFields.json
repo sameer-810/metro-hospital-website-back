@@ -1,0 +1,307 @@
+{
+  "homeIntro": {
+    "section": "Home",
+    "label": "Introduction",
+    "value": "Metro Hospital brings experienced specialists, in-house diagnostics and round-the-clock emergency care together under one roof in Mumbai."
+  },
+  "summary0": {
+    "section": "Home",
+    "label": "Emergency hours",
+    "value": "Open 24 hours, every day"
+  },
+  "summary1": {
+    "section": "Home",
+    "label": "Consultation hours",
+    "value": "Monday – Saturday, 9:00 AM – 8:00 PM"
+  },
+  "summary2": {
+    "section": "Home",
+    "label": "Lead doctor summary",
+    "value": "Dr. Norat D. Badariya, MS (General Surgeon)"
+  },
+  "departmentsIntro": {
+    "section": "Departments",
+    "label": "Introduction",
+    "value": "Choose a department to request a consultation. We will pre-fill the appointment form for you."
+  },
+  "departments0Description": {
+    "section": "Departments",
+    "label": "General Medicine description",
+    "value": "Fever, infections, diabetes, blood pressure, thyroid, breathing problems and routine health check-ups for adults."
+  },
+  "departments1Description": {
+    "section": "Departments",
+    "label": "General & Laparoscopic Surgery description",
+    "value": "Hernia, gallbladder stones, appendix, piles and fissure, and other planned or urgent operations, with keyhole surgery where suitable."
+  },
+  "departments2Description": {
+    "section": "Departments",
+    "label": "Maternity & Gynecology description",
+    "value": "Pregnancy check-ups, normal and caesarean delivery, menstrual and hormonal concerns, and women’s health screening."
+  },
+  "departments3Description": {
+    "section": "Departments",
+    "label": "Pediatrics description",
+    "value": "Newborn care, vaccinations, growth and nutrition advice, and treatment of fever, cough, stomach upsets and childhood infections."
+  },
+  "departments4Description": {
+    "section": "Departments",
+    "label": "Diagnostics & Pathology Lab description",
+    "value": "Blood and urine tests, sugar and thyroid profiles, and imaging support, done in-house so your doctor gets reports quickly."
+  },
+  "departments5Description": {
+    "section": "Departments",
+    "label": "24/7 Emergency Care description",
+    "value": "Accidents and injuries, chest pain, breathing difficulty, high fever, severe pain and other urgent conditions, at any hour."
+  },
+  "doctorsIntro": {
+    "section": "Doctors",
+    "label": "Introduction",
+    "value": "Consultations are by appointment during OPD hours. Emergency doctors are on duty around the clock."
+  },
+  "doctors3Name": {
+    "section": "Doctors / Consultant Pediatrician",
+    "label": "Name",
+    "value": "Consultant Pediatrician"
+  },
+  "doctor3qual": {
+    "section": "Doctors / Consultant Pediatrician",
+    "label": "Qualifications",
+    "value": "MD / DCH (Pediatrics)"
+  },
+  "doctor3specialty": {
+    "section": "Doctors / Consultant Pediatrician",
+    "label": "Specialty",
+    "value": "Pediatrics & Newborn Care"
+  },
+  "doctor3timing": {
+    "section": "Doctors / Consultant Pediatrician",
+    "label": "Consultation times",
+    "value": "OPD: Mon–Sat, 4:00 PM – 8:00 PM"
+  },
+  "doctors2Name": {
+    "section": "Doctors / Consultant Gynecologist",
+    "label": "Name",
+    "value": "Consultant Gynecologist"
+  },
+  "doctor2qual": {
+    "section": "Doctors / Consultant Gynecologist",
+    "label": "Qualifications",
+    "value": "MS / DGO (Obstetrics & Gynecology)"
+  },
+  "doctor2specialty": {
+    "section": "Doctors / Consultant Gynecologist",
+    "label": "Specialty",
+    "value": "Maternity & Gynecology"
+  },
+  "doctor2timing": {
+    "section": "Doctors / Consultant Gynecologist",
+    "label": "Consultation times",
+    "value": "OPD: Mon–Sat, 11:00 AM – 2:00 PM"
+  },
+  "doctors1Name": {
+    "section": "Doctors / Consultant Physician",
+    "label": "Name",
+    "value": "Consultant Physician"
+  },
+  "doctor1qual": {
+    "section": "Doctors / Consultant Physician",
+    "label": "Qualifications",
+    "value": "MD (General Medicine)"
+  },
+  "doctor1specialty": {
+    "section": "Doctors / Consultant Physician",
+    "label": "Specialty",
+    "value": "General Medicine"
+  },
+  "doctor1timing": {
+    "section": "Doctors / Consultant Physician",
+    "label": "Consultation times",
+    "value": "OPD: Mon–Sat, 9:00 AM – 1:00 PM"
+  },
+  "doctors0Name": {
+    "section": "Doctors / Dr. Norat D. Badariya",
+    "label": "Name",
+    "value": "Dr. Norat D. Badariya"
+  },
+  "doctor0qual": {
+    "section": "Doctors / Dr. Norat D. Badariya",
+    "label": "Qualifications",
+    "value": "MS (General Surgery)"
+  },
+  "doctor0specialty": {
+    "section": "Doctors / Dr. Norat D. Badariya",
+    "label": "Specialty",
+    "value": "General & Laparoscopic Surgeon"
+  },
+  "doctor0timing": {
+    "section": "Doctors / Dr. Norat D. Badariya",
+    "label": "Consultation times",
+    "value": "OPD: Mon–Sat, 10:00 AM – 1:00 PM & 5:00 PM – 8:00 PM"
+  },
+  "facilities0Description": {
+    "section": "Facilities",
+    "label": "24/7 Pharmacy description",
+    "value": "Prescribed medicines and surgical supplies available on site, day and night."
+  },
+  "facilities1Description": {
+    "section": "Facilities",
+    "label": "Diagnostic Lab description",
+    "value": "In-house pathology and sample collection, with reports shared directly with your doctor."
+  },
+  "facilities2Description": {
+    "section": "Facilities",
+    "label": "General & Private Wards description",
+    "value": "Clean, comfortable general wards and private rooms with attentive nursing care."
+  },
+  "facilities3Description": {
+    "section": "Facilities",
+    "label": "Ambulance Support description",
+    "value": "Call our emergency number and we will help arrange ambulance transport to the hospital."
+  },
+  "visit0": {
+    "section": "Patient information",
+    "label": "What to carry 1",
+    "value": "A government photo ID (Aadhaar, PAN or driving licence)"
+  },
+  "visit1": {
+    "section": "Patient information",
+    "label": "What to carry 2",
+    "value": "Previous prescriptions, test reports, scans and discharge summaries"
+  },
+  "visit2": {
+    "section": "Patient information",
+    "label": "What to carry 3",
+    "value": "A list of medicines you take regularly, and any known allergies"
+  },
+  "visit3": {
+    "section": "Patient information",
+    "label": "What to carry 4",
+    "value": "Health insurance or TPA card, if you have one"
+  },
+  "visit4": {
+    "section": "Patient information",
+    "label": "What to carry 5",
+    "value": "Your appointment reference ID (starts with APT-)"
+  },
+  "visit5": {
+    "section": "Patient information",
+    "label": "Visitor guidance 1",
+    "value": "Visiting hours: 11:00 AM – 1:00 PM and 5:00 PM – 7:00 PM daily"
+  },
+  "visit6": {
+    "section": "Patient information",
+    "label": "Visitor guidance 2",
+    "value": "One attendant may stay with an admitted patient"
+  },
+  "visit7": {
+    "section": "Patient information",
+    "label": "Visitor guidance 3",
+    "value": "Please arrive 15 minutes before your OPD slot for registration"
+  },
+  "visit8": {
+    "section": "Patient information",
+    "label": "Visitor guidance 4",
+    "value": "For blood tests, ask whether fasting is needed when we call to confirm"
+  },
+  "visit9": {
+    "section": "Patient information",
+    "label": "Visitor guidance 5",
+    "value": "In an emergency, do not wait for an appointment. Call or come in directly."
+  },
+  "appointmentIntro": {
+    "section": "Appointments",
+    "label": "Introduction",
+    "value": "Fill in the form and our front desk will call you to confirm the exact time. OPD runs Monday to Saturday, 9:00 AM – 8:00 PM."
+  },
+  "address": {
+    "section": "Contact",
+    "label": "Hospital address",
+    "value": "Metro Hospital Amar Nagar CHS, Survey No. 115 - A / 2, Trombay, Mumbai - 400 088"
+  },
+  "hours0": {
+    "section": "Contact",
+    "label": "Emergency hours",
+    "value": "Emergency & Inpatient Care: 24 hours, 7 days"
+  },
+  "hours1": {
+    "section": "Contact",
+    "label": "Consultation hours",
+    "value": "OPD: Monday – Saturday, 9:00 AM – 8:00 PM"
+  },
+  "hours2": {
+    "section": "Contact",
+    "label": "Closure days",
+    "value": "OPD closed on Sundays"
+  },
+  "phone": {
+    "section": "Contact",
+    "label": "Hospital phone (include country code)",
+    "value": "+91 91374 28223"
+  },
+  "privacy0": {
+    "section": "Privacy policy",
+    "label": "Paragraph 1",
+    "value": "Metro Hospital respects your privacy. This summary explains how we handle the details you submit through this website."
+  },
+  "privacy1": {
+    "section": "Privacy policy",
+    "label": "Paragraph 2",
+    "value": "When you request an appointment we collect the patient’s name, phone number, chosen department, preferred doctor, preferred date and time slot, and any symptoms or notes you choose to share."
+  },
+  "privacy2": {
+    "section": "Privacy policy",
+    "label": "Paragraph 3",
+    "value": "We use these details only to schedule, confirm and manage your appointment and to contact you about it. We do not sell your information or use it for unrelated marketing."
+  },
+  "privacy3": {
+    "section": "Privacy policy",
+    "label": "Paragraph 4",
+    "value": "Access is limited to authorised hospital staff who need it to arrange your care. We may disclose information where the law requires it."
+  },
+  "privacy4": {
+    "section": "Privacy policy",
+    "label": "Paragraph 5",
+    "value": "Appointment requests are kept for as long as needed to provide care and meet our legal and record-keeping obligations."
+  },
+  "privacy5": {
+    "section": "Privacy policy",
+    "label": "Paragraph 6",
+    "value": "You may ask us to correct or delete an appointment request, or withdraw your consent, by calling"
+  },
+  "disclaimer0": {
+    "section": "Medical disclaimer",
+    "label": "Paragraph 1",
+    "value": "The information on this website is provided for general awareness only. It is not medical advice and is not a substitute for consultation, diagnosis or treatment by a qualified doctor."
+  },
+  "disclaimer1": {
+    "section": "Medical disclaimer",
+    "label": "Paragraph 2",
+    "value": "Never ignore professional medical advice or delay seeking it because of something you have read here. Decisions about your health should be made with your doctor."
+  },
+  "disclaimer2": {
+    "section": "Medical disclaimer",
+    "label": "Paragraph 3",
+    "value": "An online appointment request is not a confirmed booking until our front desk contacts you. Submitting the form does not create a doctor–patient relationship."
+  },
+  "footerServices": {
+    "section": "Footer",
+    "label": "Services",
+    "value": "General • Maternity • Surgical • Pediatric"
+  },
+  "footerTagline": {
+    "section": "Footer",
+    "label": "Tagline",
+    "value": "Compassionate, Reliable & Accessible Healthcare."
+  },
+  "utilityEmergency": {
+    "section": "Header",
+    "label": "Emergency hours",
+    "value": "Emergency & Inpatient: 24/7"
+  },
+  "utilityOPD": {
+    "section": "Header",
+    "label": "Consultation hours",
+    "value": "OPD: Mon–Sat, 9:00 AM – 8:00 PM"
+  }
+}

@@ -2,6 +2,7 @@
 
 const crypto = require('crypto');
 const store = require('../models/appointmentStore');
+const { readPublished } = require('../models/contentStore');
 
 // Keep these lists in sync with the <select> options in frontend/index.html.
 const DEPARTMENTS = [
@@ -134,11 +135,15 @@ async function createAppointment(req, res, next) {
       throw error;
     }
 
+    const published = await readPublished();
+    const departmentName = published['departments' + DEPARTMENTS.indexOf(value.department) + 'Name'];
     const now = new Date().toISOString();
     const appointment = await store.create({
       id: crypto.randomUUID(),
       referenceId: await generateReferenceId(),
       ...value,
+      department: departmentName || value.department,
+      doctor: value.doctor ? published.doctors0Name || value.doctor : null,
       consent: true,
       consentAt: now,
       status: 'pending',
@@ -185,4 +190,19 @@ async function listAppointments(req, res, next) {
   }
 }
 
-module.exports = { createAppointment, listAppointments, validateAppointment };
+const statuses = ['pending', 'confirmed', 'completed', 'cancelled'];
+
+async function updateAppointment(req, res, next) {
+  const { status, previousStatus } = req.body || {};
+  if (!statuses.includes(status) || !statuses.includes(previousStatus)) {
+    return res.status(400).json({ success: false, message: 'Choose a valid appointment status.' });
+  }
+  try {
+    const data = await store.updateStatus(req.params.id, status, previousStatus);
+    res.json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = { createAppointment, listAppointments, validateAppointment, updateAppointment };

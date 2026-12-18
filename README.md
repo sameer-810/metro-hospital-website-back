@@ -48,7 +48,7 @@ $body = @{
 Invoke-RestMethod -Method Post -Uri http://localhost:5000/api/appointments -ContentType "application/json" -Body $body
 
 # List appointments (front desk)
-Invoke-RestMethod http://localhost:5000/api/appointments
+Invoke-RestMethod http://localhost:5000/api/appointments -Headers @{ "x-api-key" = "your-key" }
 ```
 
 ## API
@@ -57,6 +57,7 @@ Invoke-RestMethod http://localhost:5000/api/appointments
 | ------ | -------- | ----------- |
 | GET | `/api/health` | Server status |
 | POST | `/api/appointments` | Create an appointment request. Returns `201` with a reference ID such as `APT-3S9FGC` |
+| PATCH | `/api/appointments/:id` | Update a request with `status` and `previousStatus`. Requires the staff key. |
 | GET | `/api/appointments` | List requests, newest first. Optional `?date=YYYY-MM-DD` and `?department=` |
 
 **POST body**
@@ -81,7 +82,7 @@ Errors have the shape `{ "success": false, "message": "...", "errors": { "field"
 | `PORT` | Server port (default `5000`) |
 | `NODE_ENV` | `development` or `production` |
 | `CORS_ORIGIN` | Comma-separated website origins allowed to call the API. Empty allows any origin in development and none in production, so **set this to the frontend's address when deploying** |
-| `ADMIN_API_KEY` | Key required in the `x-api-key` header for `GET /api/appointments`. Optional in development; in production the endpoint is disabled until it is set |
+| `ADMIN_API_KEY` | Optional API credential for existing integrations using the x-api-key header. Staff use individual accounts. |
 | `TRUST_PROXY` | Set to `1` when hosted behind a proxy (Render, Nginx, ...) so the booking rate limit applies per visitor |
 | `DATA_FILE` | Optional custom path for the JSON store |
 
@@ -91,7 +92,7 @@ Errors have the shape `{ "success": false, "message": "...", "errors": { "field"
 
 ## Switching to MongoDB later
 
-All storage goes through `src/models/appointmentStore.js`, which exports `create`, `findAll` and `referenceExists`. Re-implement those with a Mongoose model and connect in `server.js`; controllers and routes stay unchanged.
+All storage goes through `src/models/appointmentStore.js`, which exports `create`, `findAll` `referenceExists` and `updateStatus`. Re-implement those with a Mongoose model and connect in `server.js`; controllers and routes stay unchanged.
 
 ## Before going live
 

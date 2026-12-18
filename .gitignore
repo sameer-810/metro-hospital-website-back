@@ -9,6 +9,8 @@ node_modules/
 # Local appointment storage (contains patient details)
 src/data/*.json
 src/data/*.tmp
+src/data/demo/
+src/data/staff/
 
 # Logs
 *.log
